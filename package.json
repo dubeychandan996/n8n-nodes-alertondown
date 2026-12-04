@@ -1,0 +1,48 @@
+{
+  "name": "n8n-nodes-alertondown",
+  "version": "1.0.0",
+  "description": "n8n community node for AlertOnDown.com: manage multi-ASN uptime monitors, triage incidents, record CI/CD deploy markers, ping cron heartbeats, and run 5-stage HTTP/SSL/DNS/RBL diagnostics.",
+  "keywords": [
+    "n8n-community-node-package",
+    "alertondown",
+    "uptime",
+    "monitoring",
+    "status-page",
+    "devops",
+    "sre",
+    "cron",
+    "heartbeat"
+  ],
+  "license": "MIT",
+  "homepage": "https://alertondown.com/docs/api",
+  "author": {
+    "name": "AlertOnDown",
+    "email": "support@alertondown.com",
+    "url": "https://alertondown.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dubeychandan996/n8n-nodes-alertondown.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'); fs.mkdirSync('dist/nodes/AlertOnDown',{recursive:true}); fs.copyFileSync('nodes/AlertOnDown/alertondown.svg','dist/nodes/AlertOnDown/alertondown.svg');\"",
+    "test": "node --test tests/*.test.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AlertOnDownApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AlertOnDown/AlertOnDown.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.76.0",
+    "typescript": "^5.7.0"
+  }
+}
